@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}" data-version="{{version}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0e12">
+  {{meta}}
+  <link rel="icon" href="/web/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="importmap">{"imports":{"hls.js":"/vendor/hls.mjs"}}</script>
+  <script type="module" src="/web/app.ts"></script>
+  {{head}}
+</head>
+<body>
+  <main id="stage"><div id="intro">{{intro}}</div><div id="wall" dir="ltr"></div></main>
+  <aside id="panel" hidden></aside>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <script type="application/json" id="boot">{{boot}}</script>
+</body>
+</html>

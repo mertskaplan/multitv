@@ -1,0 +1,52 @@
+# Dependencies and test output
+node_modules/
+test-results/
+playwright-report/
+*.log
+
+# Secrets and settings of one installation
+.env
+.env.*
+!.env.example
+compose.override.yaml
+channels.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Data written while running, and backups
+data/
+*.bak
+*.sql
+*.sqlite*
+
+# Plugins and the Android application are separate projects
+/plugins/*
+!/plugins/.gitkeep
+/eklentiler/
+/android/
+local.properties
+google-services.json
+*.apk
+*.aab
+
+# Private planning notes
+PLAN.md
+
+# Tools for writing code
+.claude/
+.claude.json
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.vscode/
+.idea/
+
+# Operating system and editor leftovers
+.DS_Store
+Thumbs.db
+*.swp
+*~

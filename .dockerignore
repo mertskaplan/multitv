@@ -1,0 +1,8 @@
+node_modules
+.git
+.claude
+.env
+.env.*
+compose.override.yaml
+data
+plugins/*

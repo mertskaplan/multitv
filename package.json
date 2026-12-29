@@ -1,0 +1,11 @@
+{
+  "name": "multitv",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "start": "node server/main.ts"
+  },
+  "dependencies": { "hls.js": "1.7.5" }
+}

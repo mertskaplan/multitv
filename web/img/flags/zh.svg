@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-cn" viewBox="0 0 640 480">
+  <defs>
+    <path id="cn-a" fill="#ff0" d="M0-1 .588.809-.951-.309H.951L-.588.809z"/>
+  </defs>
+  <path fill="#ee1c25" d="M0 0h640v480H0z"/>
+  <use href="#cn-a" transform="translate(120 120) scale(72)"/>
+  <use href="#cn-a" transform="translate(240 48) rotate(-120.96) scale(24)"/>
+  <use href="#cn-a" transform="translate(288 96) rotate(-98.13) scale(24)"/>
+  <use href="#cn-a" transform="translate(288 168) rotate(-74.05) scale(24)"/>
+  <use href="#cn-a" transform="translate(240 216) rotate(-51.34) scale(24)"/>
+</svg>

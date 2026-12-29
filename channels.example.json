@@ -1,0 +1,98 @@
+{
+  "ar": [
+    {"id": "ar-news", "name": "أخبار TV", "logo": "https://example.com/logos/ar-news.png", "group": "news", "src": ["https://example.com/ar/news/live.m3u8", "https://backup.example.com/ar/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "ar-sports", "name": "رياضة TV", "group": "sports", "src": ["https://example.com/ar/sports/live.m3u8"]},
+    {"id": "ar-kids", "name": "أطفال TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "ar-documentary", "name": "وثائقي TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "de": [
+    {"id": "de-news", "name": "Nachrichten TV", "logo": "https://example.com/logos/de-news.png", "group": "news", "src": ["https://example.com/de/news/live.m3u8", "https://backup.example.com/de/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "de-sports", "name": "Sport TV", "group": "sports", "src": ["https://example.com/de/sports/live.m3u8"]},
+    {"id": "de-kids", "name": "Kinder TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "de-documentary", "name": "Doku TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "en": [
+    {"id": "en-news", "name": "News TV", "logo": "https://example.com/logos/en-news.png", "group": "news", "src": ["https://example.com/en/news/live.m3u8", "https://backup.example.com/en/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "en-sports", "name": "Sports TV", "group": "sports", "src": ["https://example.com/en/sports/live.m3u8"]},
+    {"id": "en-kids", "name": "Kids TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "en-documentary", "name": "Documentary TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "es": [
+    {"id": "es-news", "name": "Noticias TV", "logo": "https://example.com/logos/es-news.png", "group": "news", "src": ["https://example.com/es/news/live.m3u8", "https://backup.example.com/es/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "es-sports", "name": "Deportes TV", "group": "sports", "src": ["https://example.com/es/sports/live.m3u8"]},
+    {"id": "es-kids", "name": "Infantil TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "es-documentary", "name": "Documentales TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "fa": [
+    {"id": "fa-news", "name": "خبر TV", "logo": "https://example.com/logos/fa-news.png", "group": "news", "src": ["https://example.com/fa/news/live.m3u8", "https://backup.example.com/fa/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "fa-sports", "name": "ورزش TV", "group": "sports", "src": ["https://example.com/fa/sports/live.m3u8"]},
+    {"id": "fa-kids", "name": "کودک TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "fa-documentary", "name": "مستند TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "fr": [
+    {"id": "fr-news", "name": "Info TV", "logo": "https://example.com/logos/fr-news.png", "group": "news", "src": ["https://example.com/fr/news/live.m3u8", "https://backup.example.com/fr/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "fr-sports", "name": "Sport TV", "group": "sports", "src": ["https://example.com/fr/sports/live.m3u8"]},
+    {"id": "fr-kids", "name": "Jeunesse TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "fr-documentary", "name": "Documentaire TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "he": [
+    {"id": "he-news", "name": "חדשות TV", "logo": "https://example.com/logos/he-news.png", "group": "news", "src": ["https://example.com/he/news/live.m3u8", "https://backup.example.com/he/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "he-sports", "name": "ספורט TV", "group": "sports", "src": ["https://example.com/he/sports/live.m3u8"]},
+    {"id": "he-kids", "name": "ילדים TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "he-documentary", "name": "תיעודי TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "it": [
+    {"id": "it-news", "name": "Notizie TV", "logo": "https://example.com/logos/it-news.png", "group": "news", "src": ["https://example.com/it/news/live.m3u8", "https://backup.example.com/it/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "it-sports", "name": "Sport TV", "group": "sports", "src": ["https://example.com/it/sports/live.m3u8"]},
+    {"id": "it-kids", "name": "Bambini TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "it-documentary", "name": "Documentari TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "ja": [
+    {"id": "ja-news", "name": "ニュース TV", "logo": "https://example.com/logos/ja-news.png", "group": "news", "src": ["https://example.com/ja/news/live.m3u8", "https://backup.example.com/ja/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "ja-sports", "name": "スポーツ TV", "group": "sports", "src": ["https://example.com/ja/sports/live.m3u8"]},
+    {"id": "ja-kids", "name": "キッズ TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "ja-documentary", "name": "ドキュメンタリー TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "ku": [
+    {"id": "ku-news", "name": "Nûçe TV", "logo": "https://example.com/logos/ku-news.png", "group": "news", "src": ["https://example.com/ku/news/live.m3u8", "https://backup.example.com/ku/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "ku-sports", "name": "Werziş TV", "group": "sports", "src": ["https://example.com/ku/sports/live.m3u8"]},
+    {"id": "ku-kids", "name": "Zarok TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "ku-documentary", "name": "Belgefîlm TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "nl": [
+    {"id": "nl-news", "name": "Nieuws TV", "logo": "https://example.com/logos/nl-news.png", "group": "news", "src": ["https://example.com/nl/news/live.m3u8", "https://backup.example.com/nl/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "nl-sports", "name": "Sport TV", "group": "sports", "src": ["https://example.com/nl/sports/live.m3u8"]},
+    {"id": "nl-kids", "name": "Kinderen TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "nl-documentary", "name": "Documentaire TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "pt": [
+    {"id": "pt-news", "name": "Notícias TV", "logo": "https://example.com/logos/pt-news.png", "group": "news", "src": ["https://example.com/pt/news/live.m3u8", "https://backup.example.com/pt/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "pt-sports", "name": "Esportes TV", "group": "sports", "src": ["https://example.com/pt/sports/live.m3u8"]},
+    {"id": "pt-kids", "name": "Infantil TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "pt-documentary", "name": "Documentários TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "ru": [
+    {"id": "ru-news", "name": "Новости TV", "logo": "https://example.com/logos/ru-news.png", "group": "news", "src": ["https://example.com/ru/news/live.m3u8", "https://backup.example.com/ru/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "ru-sports", "name": "Спорт TV", "group": "sports", "src": ["https://example.com/ru/sports/live.m3u8"]},
+    {"id": "ru-kids", "name": "Детский TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "ru-documentary", "name": "Документальный TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "tr": [
+    {"id": "tr-news", "name": "Haber TV", "logo": "https://example.com/logos/tr-news.png", "group": "news", "src": ["https://example.com/tr/news/live.m3u8", "https://backup.example.com/tr/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "tr-sports", "name": "Spor TV", "group": "sports", "src": ["https://example.com/tr/sports/live.m3u8"]},
+    {"id": "tr-kids", "name": "Çocuk TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "tr-documentary", "name": "Belgesel TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "ur": [
+    {"id": "ur-news", "name": "خبریں TV", "logo": "https://example.com/logos/ur-news.png", "group": "news", "src": ["https://example.com/ur/news/live.m3u8", "https://backup.example.com/ur/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "ur-sports", "name": "کھیل TV", "group": "sports", "src": ["https://example.com/ur/sports/live.m3u8"]},
+    {"id": "ur-kids", "name": "بچے TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "ur-documentary", "name": "دستاویزی TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ],
+  "zh": [
+    {"id": "zh-news", "name": "新闻 TV", "logo": "https://example.com/logos/zh-news.png", "group": "news", "src": ["https://example.com/zh/news/live.m3u8", "https://backup.example.com/zh/news/live.m3u8", "youtube:VIDEO_ID_01"]},
+    {"id": "zh-sports", "name": "体育 TV", "group": "sports", "src": ["https://example.com/zh/sports/live.m3u8"]},
+    {"id": "zh-kids", "name": "少儿 TV", "group": "kids", "src": ["youtube:VIDEO_ID_02"]},
+    {"id": "zh-documentary", "name": "纪录片 TV", "src": ["https://www.youtube.com/watch?v=VIDEO_ID_03"]}
+  ]
+}

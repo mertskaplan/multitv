@@ -1,0 +1,52 @@
+/* What every page shares: colours, buttons, form controls and dialogs. The rules behind it are in DESIGN.md. */
+:root { --bg: #0c0e12; --panel: #171a21; --control: #232833; --hover: #2e3543; --line: #2c313c; --text: #eef0f4; --dim: #a5adbb; --accent: #6aa5ff; --on-accent: #06101f; --bad: #ff8080; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+button, a.button, input, textarea, select { font: inherit; color: inherit; background: var(--control); border: 1px solid var(--line); border-radius: 8px; padding: .5em .8em; min-width: 0; }
+button, a.button { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .5em; text-decoration: none; transition: background .12s; }
+:is(button, a.button):hover:not(:disabled) { background: var(--hover); }
+button.main { background: var(--accent); border-color: transparent; color: var(--on-accent); font-weight: 600; }
+button.main:hover:not(:disabled) { background: #8dbaff; }
+button.danger { color: var(--bad); }
+:disabled { opacity: .4; cursor: default; }
+button svg, li > svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.3em; flex: none; }
+.icon { padding: .4em; line-height: 1; }
+
+/* Several of many: a square. One of a few: a circle. On or off: a switch. */
+input:is([type=checkbox], [type=radio]) { appearance: none; -webkit-appearance: none; flex: none; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin: 0; padding: 0; background: none; border: 2px solid var(--dim); border-radius: 4px; vertical-align: -.25em; cursor: pointer; }
+input[type=radio] { border-radius: 50%; }
+input:is([type=checkbox], [type=radio]):focus-visible { outline-offset: 2px; }
+input:is([type=checkbox], [type=radio])::before { content: ''; width: .75em; height: .75em; }
+input:is([type=checkbox], [type=radio]):checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox]:checked::before { background: var(--on-accent); clip-path: polygon(14% 47%, 0 62%, 38% 100%, 100% 22%, 85% 8%, 37% 70%); }
+input[type=radio]:checked::before { width: .5em; height: .5em; border-radius: 50%; background: var(--on-accent); }
+input[type=checkbox][role=switch] { display: inline-flex; place-items: normal; width: 2.5em; height: 1.4em; padding: 2px; border-radius: 99px; }
+input[type=checkbox][role=switch]::before { width: auto; height: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--dim); clip-path: none; }
+input[type=checkbox][role=switch]:checked { justify-content: flex-end; }
+input[type=checkbox][role=switch]:checked::before { background: var(--on-accent); }
+input:is([type=checkbox], [type=radio]):disabled { cursor: default; }
+/* High contrast modes drop the colours that these drawings need. */
+@media (forced-colors: active) { input:is([type=checkbox], [type=radio]) { appearance: auto !important; -webkit-appearance: auto !important; } }
+.switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20em, 100%), 1fr)); gap: 8px; margin: 12px 0; }
+/* As strong as the rules for `#panel label`. */
+:is(#panel, body) .switches label { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 44px; padding: .5em .8em; background: var(--control); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+:is(#panel, body) .switches label:hover { background: var(--hover); }
+.switches label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; }
+.switches input:focus-visible { outline: 0; }
+
+/* Dialogs: the header with the way out and the foot with the main button stay in sight while the content scrolls. */
+dialog { width: min(30em, 94vw); max-width: none; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 20px; background: var(--panel); color: inherit; border: 1px solid var(--line); border-radius: 12px; }
+dialog::backdrop { background: #0009; }
+dialog header:has(> h2) { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 12px; margin: 0 -20px 14px; padding-block: 10px; padding-inline: 20px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+dialog header > h2 { margin: 0; min-width: 0; font-size: 1.15em; overflow-wrap: anywhere; }
+header > .icon { flex: none; background: none; border-color: transparent; }
+/* The end of every form: what happened on one side, the main button always last. */
+.foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 1em; }
+.foot > button { flex: none; }
+.foot > :is(p, .message) { flex: 1; min-width: 0; margin: 0; }
+/* Padding below would hold the foot above the edge, with the content showing under it. */
+dialog:has(.foot) { padding-bottom: 0; }
+dialog .foot { position: sticky; bottom: 0; z-index: 3; margin: 1em -20px 0; padding: 12px 20px; background: var(--panel); border-top: 1px solid var(--line); }

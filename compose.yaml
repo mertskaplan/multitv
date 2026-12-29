@@ -1,0 +1,17 @@
+services:
+  multitv:
+    build: .
+    image: mertskaplan/multitv
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 3000
+    ports:
+      # Only this machine can connect; put a reverse proxy with HTTPS in front.
+      - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      # Writable: every plugin keeps its data in its own folder. The user with the id 1000 must be able to write there.
+      - ./plugins:/app/plugins
+      # Changes to the channel list show up without a rebuild.
+      - ./channels.json:/app/channels.json:ro
