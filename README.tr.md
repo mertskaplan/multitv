@@ -61,7 +61,7 @@ curl -LO https://raw.githubusercontent.com/mertskaplan/multitv/main/channels.jso
 ```yaml
 services:
   multitv:
-    image: mertskaplan/multitv:3
+    image: mertskaplan/multitv:latest
     init: true
     restart: unless-stopped
     environment:

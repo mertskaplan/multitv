@@ -61,7 +61,7 @@ Both must exist before the first start; otherwise Docker creates them as folders
 ```yaml
 services:
   multitv:
-    image: mertskaplan/multitv:3
+    image: mertskaplan/multitv:latest
     init: true
     restart: unless-stopped
     environment:
