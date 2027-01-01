@@ -20,6 +20,7 @@
   "recorded": "ライブではない動画に印を付ける",
   "hideRecorded": "ライブではない動画を非表示にする",
   "multiSound": "複数のチャンネルの音声を同時に出せるようにする",
+  "channelVolumes": "チャンネルごとに音量を設定できるようにする",
   "about": "このアプリについて",
   "tab.layout": "レイアウト",
   "tab.channels": "チャンネル",

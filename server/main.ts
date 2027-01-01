@@ -58,7 +58,7 @@ async function sendFile(req: IncomingMessage, res: ServerResponse, file: string)
   else if (/^text|json|xml|mpegurl/.test(type)) send(req, res, type, await readFile(file, 'utf8'))
   else {
     const etag = `"${info.size}-${info.mtimeMs}"`
-    res.setHeader('ETag', etag).setHeader('Cache-Control', 'public, max-age=3600')
+    res.setHeader('ETag', etag).setHeader('Cache-Control', 'no-cache') // the ETag decides: nothing of an older version may stay in use
     if (req.headers['if-none-match']?.includes(etag)) return res.writeHead(304).end(), true
     res.writeHead(200, { 'Content-Type': type, 'Content-Length': info.size })
     if (req.method === 'HEAD') res.end()

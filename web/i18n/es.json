@@ -20,6 +20,7 @@
   "recorded": "Marcar los vídeos que no son en directo",
   "hideRecorded": "Ocultar los vídeos que no son en directo",
   "multiSound": "Permitir el sonido de varios canales a la vez",
+  "channelVolumes": "Permitir un volumen distinto para cada canal",
   "about": "Acerca de",
   "tab.layout": "Distribución",
   "tab.channels": "Canales",

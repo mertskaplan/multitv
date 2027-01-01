@@ -15,6 +15,10 @@ export interface WallState {
   /** A channel that gets the sound does not take it from the others. */
   multiSound: boolean
   volume: number
+  /** Each channel also has a volume of its own, which is a part of `volume`. */
+  channelVolumes: boolean
+  /** By `volumeKey`, for every channel that ever got one; without `channelVolumes` they are kept but not used. */
+  volumes: Record<string, number>
   max: number | null
   /** A line around the channel that has the sound. */
   outline: boolean
@@ -30,7 +34,9 @@ export type Command =
   /** Gives a channel the sound; with `on: false` takes it away. Null mutes everything. */
   | { type: 'setAudio'; tile: number | null; on?: boolean }
   | { type: 'setMultiSound'; on: boolean }
-  | { type: 'setVolume'; value: number }
+  /** With `tile`, the volume of its channel. */
+  | { type: 'setVolume'; value: number; tile?: number }
+  | { type: 'setChannelVolumes'; on: boolean }
   | { type: 'setOutline'; on: boolean }
   | { type: 'setRecorded'; on: boolean }
   | { type: 'setHideRecorded'; on: boolean }
@@ -55,6 +61,10 @@ export type Command =
   /** Only for streams whose `playback()` has `captions`. */
   | { type: 'setCaptions'; tile: number; on: boolean }
   | { type: 'setPaused'; tile: number; paused: boolean }
+
+/** What a channel's own volume is remembered by: it stays with the channel, wherever it is shown. */
+export const volumeKey = (entry: Entry): string => ('id' in entry ? entry.id : entry.src[0]!)
+export const channelVolume = (s: WallState, entry: Entry | null): number => (entry && s.volumes[volumeKey(entry)]) ?? 1
 
 /** The playback speeds on offer. */
 export const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2]
@@ -81,8 +91,9 @@ export function readCommand(v: unknown): Command | null {
     case 'setCaptions':
       return key(c.tile) && typeof c.on === 'boolean' ? { type: c.type, tile: c.tile, on: c.on } : null
     case 'setVolume':
-      return typeof c.value === 'number' && c.value >= 0 && c.value <= 1 ? { type: c.type, value: c.value } : null
+      return typeof c.value === 'number' && c.value >= 0 && c.value <= 1 && (c.tile === undefined || key(c.tile)) ? { type: c.type, value: c.value, ...(c.tile !== undefined && { tile: c.tile }) } : null
     case 'setMultiSound':
+    case 'setChannelVolumes':
     case 'setOutline':
     case 'setRecorded':
     case 'setHideRecorded':
@@ -139,8 +150,13 @@ export function applyCommand(s: WallState, c: Command, ids: (langs: string[], gr
       return has(c.tile) ? { ...s, audio: sound(c.tile), max: s.max === null || s.multiSound ? s.max : c.tile } : s
     case 'setMultiSound':
       return { ...s, multiSound: c.on, audio: c.on ? s.audio : s.audio.slice(-1) }
-    case 'setVolume':
-      return { ...s, volume: c.value }
+    case 'setVolume': {
+      if (c.tile === undefined) return { ...s, volume: c.value }
+      const entry = s.tiles.find(t => t.key === c.tile)?.entry
+      return entry ? { ...s, volumes: { ...s.volumes, [volumeKey(entry)]: c.value } } : s
+    }
+    case 'setChannelVolumes':
+      return { ...s, channelVolumes: c.on }
     case 'setOutline':
       return { ...s, outline: c.on }
     case 'setRecorded':

@@ -1,4 +1,4 @@
-import type { Tile, WallState } from '../shared/commands.ts'
+import { channelVolume, type Tile, type WallState } from '../shared/commands.ts'
 import { getLayout } from '../shared/layouts.ts'
 import { playableSources } from '../shared/sources.ts'
 import type { App } from './app.ts'
@@ -33,6 +33,7 @@ class TileView {
   #recorded = h('div', { class: 'recorded' })
   #bar = h('div', { class: 'bar' })
   #seek: HTMLInputElement
+  #volume: HTMLInputElement
   #look = ''
   #playback = ''
   #hide = 0
@@ -46,6 +47,7 @@ class TileView {
       app.toast(app.t('sound.blocked'))
     })
     this.#seek = h('input', { type: 'range', class: 'seek', min: 0, max: 1, step: 'any', oninput: () => paintRange(this.#seek), onchange: () => this.player.seek(Number(this.#seek.value)) })
+    this.#volume = h('input', { type: 'range', class: 'volume', min: 0, max: 1, step: 0.05, 'data-k': 'volume', oninput: () => { paintRange(this.#volume); app.run({ type: 'setVolume', tile: tile.key, value: Number(this.#volume.value) }) } })
     const overlay = h('div', { class: 'overlay' })
     this.el = h('div', { class: 'tile', role: 'group', tabindex: -1, 'data-key': tile.key, onpointermove: () => this.show(), onfocusin: () => this.show() },
       this.player.el, overlay, this.#recorded, this.#cover, this.#bar)
@@ -108,7 +110,9 @@ class TileView {
     const s = this.#app.state()
     const audio = s.audio.includes(tile.key)
     this.#tile = tile
-    this.player.setAudio(!audio, s.volume)
+    const own = channelVolume(s, tile.entry)
+    this.player.setAudio(!audio, s.channelVolumes ? s.volume * own : s.volume)
+    if (!this.#volume.matches(':active')) { this.#volume.value = String(own); paintRange(this.#volume) }
     this.player.setPaused(tile.paused)
     this.player.setQuality(this.#quality(s))
     this.player.setSkipRecorded(s.hideRecorded)
@@ -136,7 +140,7 @@ class TileView {
     const { status, playback: { choices, rates, sources, captions } } = this.player
     const pending = this.#app.isPending(entry)
     const recorded = s.recorded && this.player.recorded
-    const look = JSON.stringify([pending, channel?.name, channel?.logo, status, recorded, sources, choices.length, rates.length > 0, captions, paused, audio, s.max === key, this.#app.lang()])
+    const look = JSON.stringify([pending, channel?.name, channel?.logo, status, recorded, sources, choices.length, rates.length > 0, captions, paused, audio, s.channelVolumes, s.max === key, this.#app.lang()])
     if (look === this.#look) return
     this.#look = look
     const name = channel?.name ?? t('tile.empty')
@@ -154,8 +158,11 @@ class TileView {
 
     const focused = this.#bar.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.k : undefined
     this.#seek.setAttribute('aria-label', t('seek'))
+    this.#volume.title = t('volume')
+    this.#volume.setAttribute('aria-label', t('volume'))
     this.#bar.replaceChildren(...(channel ? [
       iconButton(audio ? 'sound' : 'muted', t(audio ? 'sound.off' : 'sound.on.do'), () => run({ type: 'setAudio', tile: key, on: !audio }), { 'data-k': 'sound' }),
+      s.channelVolumes ? this.#volume : '',
       iconButton(paused ? 'play' : 'pause', t(paused ? 'play' : 'pause'), () => run({ type: 'setPaused', tile: key, paused: !paused }), { 'data-k': 'pause' }),
       iconButton('live', t('live'), () => run({ type: 'goLive', tile: key }), { 'data-k': 'live', 'aria-pressed': this.player.live }),
       h('span', { class: 'name' }, name), this.#seek,

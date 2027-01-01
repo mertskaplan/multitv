@@ -20,6 +20,7 @@
   "recorded": "标记非直播视频",
   "hideRecorded": "隐藏非直播视频",
   "multiSound": "允许同时开启多个频道的声音",
+  "channelVolumes": "允许为每个频道单独设置音量",
   "about": "关于",
   "tab.layout": "布局",
   "tab.channels": "频道",

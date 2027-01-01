@@ -20,6 +20,7 @@
   "recorded": "Mark videos that are not live",
   "hideRecorded": "Hide videos that are not live",
   "multiSound": "Allow sound from several channels at once",
+  "channelVolumes": "Allow a separate volume for each channel",
   "about": "About",
   "tab.layout": "Layout",
   "tab.channels": "Channels",

@@ -27,7 +27,7 @@ Multi TV plays up to 25 live streams, from m3u8 addresses and YouTube, side by s
 ## ✨ Features
 
 - **Two kinds of streams, one set of controls:** m3u8 and YouTube look and work the same.
-- **Sound with one click:** a click turns on a channel's sound and mutes the others, two clicks make it full screen. A setting lets several channels have sound at once.
+- **Sound with one click:** a click turns on a channel's sound and mutes the others, two clicks make it full screen. Settings let several channels have sound at once and give each channel a volume of its own.
 - **Your layout:** 1 to 25 channels, with several layouts for most counts; drag channels to swap them.
 - **Playback options:** picture quality, speed and YouTube captions for each channel, if the stream allows it.
 - **Alternative addresses:** if a stream does not open, the next one is tried.
@@ -86,7 +86,7 @@ The application listens on `127.0.0.1:3000`. Put a reverse proxy with HTTPS in f
 |---|---|
 | `latest` | The newest version |
 | `3`, `3.0` | The newest version within 3 or 3.0 |
-| `3.0.0` | Exactly this version |
+| `3.0.1` | Exactly this version |
 
 The images are built for `linux/amd64` and `linux/arm64`.
 

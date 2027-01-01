@@ -20,6 +20,7 @@
   "recorded": "Canlı olmayan videoları işaretle",
   "hideRecorded": "Canlı olmayan videoları gizle",
   "multiSound": "Aynı anda birden fazla kanalın sesi açılabilsin",
+  "channelVolumes": "Her kanalın ses düzeyi ayrı ayarlanabilsin",
   "about": "Hakkında",
   "tab.layout": "Dizilim",
   "tab.channels": "Kanallar",

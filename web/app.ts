@@ -182,7 +182,7 @@ export class App implements PluginApi, Host {
   #defaults(count: number | null = null, after = 0): WallState {
     const start = count ?? (matchMedia('(max-width: 600px)').matches ? 4 : 6) // six streams are a lot for mobile data
     return {
-      langs: [this.boot.lang], groups: [], layout: layoutsFor(start)[0]!.id, audio: [], multiSound: false, volume: 1, max: null, outline: true, recorded: true, hideRecorded: false, custom: false,
+      langs: [this.boot.lang], groups: [], layout: layoutsFor(start)[0]!.id, audio: [], multiSound: false, volume: 1, channelVolumes: false, volumes: {}, max: null, outline: true, recorded: true, hideRecorded: false, custom: false,
       tiles: Array.from({ length: start }, (_, i) => ({ key: after + i + 1, entry: null, paused: false })),
     }
   }
@@ -191,9 +191,11 @@ export class App implements PluginApi, Host {
     const { lang, count } = this.boot
     let s = this.#defaults(count)
     const ids = this.#ids
-    const saved = load('wall') as { volume?: unknown; multiSound?: unknown; outline?: unknown; recorded?: unknown; hideRecorded?: unknown; custom?: unknown; langsChosen?: unknown } | null
+    const saved = load('wall') as { volume?: unknown; channelVolumes?: unknown; volumes?: unknown; multiSound?: unknown; outline?: unknown; recorded?: unknown; hideRecorded?: unknown; custom?: unknown; langsChosen?: unknown } | null
     const wall = readPreset(saved)
     if (typeof saved?.volume === 'number' && saved.volume >= 0 && saved.volume <= 1) s.volume = saved.volume
+    s.channelVolumes = saved?.channelVolumes === true
+    s.volumes = Object.fromEntries(Object.entries(saved?.volumes ?? {}).filter(([, v]) => typeof v === 'number' && v >= 0 && v <= 1))
     s.multiSound = saved?.multiSound === true
     s.outline = saved?.outline !== false
     s.recorded = saved?.recorded !== false
@@ -350,11 +352,16 @@ export class App implements PluginApi, Host {
 
   #changed(): void {
     // From here on a channel has the id it has today, whatever a saved wall or a link called it.
+    const volumes = { ...this.#state.volumes }
     const tiles = this.#state.tiles.map(x => {
-      const id = x.entry && 'id' in x.entry && this.#find(x.entry.id)?.id
-      return id && id !== (x.entry as { id: string }).id ? { ...x, entry: { id } } : x
+      if (!x.entry || !('id' in x.entry)) return x
+      const old = x.entry.id
+      const id = this.#find(old)?.id
+      if (!id || id === old) return x
+      if (old in volumes) volumes[id] ??= volumes[old]!
+      return { ...x, entry: { id } }
     })
-    if (tiles.some((x, i) => x !== this.#state.tiles[i])) this.#state = { ...this.#state, tiles }
+    if (tiles.some((x, i) => x !== this.#state.tiles[i])) this.#state = { ...this.#state, tiles, volumes }
     this.wall.render()
     this.settings.render()
     this.#drawToolbar()
@@ -446,8 +453,8 @@ export class App implements PluginApi, Host {
     // A plugin's page keeps its short address until its wall is changed.
     if (this.shared && this.boot.preset && hash === '#' + encodePreset(this.boot.preset)) return
     if (this.shared) try { sessionStorage.setItem('multitv.count', String(this.#state.tiles.length)) } catch { /* only helps to read edited addresses */ }
-    const { custom, volume, multiSound, outline, recorded, hideRecorded, tiles } = this.#state
-    if (!this.shared) save('wall', { ...this.preset(), custom, volume, multiSound, outline, recorded, hideRecorded, langsChosen: this.#langsChosen })
+    const { custom, volume, channelVolumes, volumes, multiSound, outline, recorded, hideRecorded, tiles } = this.#state
+    if (!this.shared) save('wall', { ...this.preset(), custom, volume, channelVolumes, volumes, multiSound, outline, recorded, hideRecorded, langsChosen: this.#langsChosen })
     const path = `/${this.boot.lang}/${tiles.length}`
     if (this.boot.preset || tiles.length !== (this.boot.count ?? tiles.length)) this.#openPage(path + hash)
     else if (new URL(hash, location.href).hash !== location.hash) history.replaceState(null, '', location.pathname + location.search + hash)

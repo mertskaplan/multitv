@@ -20,6 +20,7 @@
   "recorded": "Assinalar os vídeos que não são ao vivo",
   "hideRecorded": "Ocultar os vídeos que não são ao vivo",
   "multiSound": "Permitir o som de vários canais ao mesmo tempo",
+  "channelVolumes": "Permitir um volume próprio para cada canal",
   "about": "Sobre",
   "tab.layout": "Disposição",
   "tab.channels": "Canais",

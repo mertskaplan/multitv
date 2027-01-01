@@ -27,7 +27,7 @@ Multi TV, m3u8 adreslerinden ve YouTube'dan 25'e kadar canlı yayını tarayıc�
 ## ✨ Özellikler
 
 - **İki yayın türü, aynı düğmeler:** m3u8 ve YouTube yayınları aynı görünür ve aynı şekilde yönetilir.
-- **Tek tıkla ses:** Tek tıklama kanalın sesini açar ve diğerlerini susturur, çift tıklama tam ekran yapar. Ayarlardan birden fazla kanalın aynı anda ses vermesine izin verilebilir.
+- **Tek tıkla ses:** Tek tıklama kanalın sesini açar ve diğerlerini susturur, çift tıklama tam ekran yapar. Ayarlardan birden fazla kanalın aynı anda ses vermesine ve her kanalın ses düzeyinin ayrı ayarlanmasına izin verilebilir.
 - **Size göre dizilim:** 1-25 kanal, çoğu sayı için birden fazla dizilim; kanallar sürüklenerek yer değiştirir.
 - **Oynatma seçenekleri:** Yayın izin veriyorsa her kanal için görüntü kalitesi, oynatma hızı ve YouTube altyazısı.
 - **Alternatif adresler:** Bir yayın açılmazsa sıradaki denenir.
@@ -86,7 +86,7 @@ Uygulama `127.0.0.1:3000` adresini dinler. Önüne HTTPS sağlayan bir ters veki
 |---|---|
 | `latest` | En yeni sürüm |
 | `3`, `3.0` | 3 ya da 3.0 içindeki en yeni sürüm |
-| `3.0.0` | Yalnızca bu sürüm |
+| `3.0.1` | Yalnızca bu sürüm |
 
 İmajlar `linux/amd64` ve `linux/arm64` için derlenir.
 

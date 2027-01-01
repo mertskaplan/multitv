@@ -495,7 +495,7 @@ export class Settings {
 
   #general(): Node[] {
     const { t, boot, state, run } = this.#app
-    const toggle = (key: 'multiSound' | 'outline' | 'recorded' | 'hideRecorded', type: string) => {
+    const toggle = (key: 'multiSound' | 'channelVolumes' | 'outline' | 'recorded' | 'hideRecorded', type: string) => {
       const input = h('input', { type: 'checkbox', role: 'switch', checked: state()[key], 'data-k': key, onchange: () => run({ type, on: input.checked }) })
       return h('label', {}, t(key), input)
     }
@@ -505,7 +505,7 @@ export class Settings {
     const choice = h('select', { class: 'lang', 'aria-label': t('language'), 'data-k': 'lang', onchange: () => all.find(a => a.lang === choice.value)!.click() },
       ...all.map(a => h('option', { value: a.lang, selected: a.lang === boot.lang }, [...new Set([...a.querySelectorAll('span')].map(x => x.textContent))].join(' – '))))
     return [
-      h('div', { class: 'switches' }, toggle('multiSound', 'setMultiSound'), toggle('outline', 'setOutline'), toggle('recorded', 'setRecorded'), toggle('hideRecorded', 'setHideRecorded')),
+      h('div', { class: 'switches' }, toggle('multiSound', 'setMultiSound'), toggle('channelVolumes', 'setChannelVolumes'), toggle('outline', 'setOutline'), toggle('recorded', 'setRecorded'), toggle('hideRecorded', 'setHideRecorded')),
       h('h2', {}, t('language')),
       languages, choice,
       ...this.#added('general', h('button', { type: 'button', class: 'keys', 'data-k': 'shortcuts', onclick: () => this.showShortcuts() }, icon('keyboard'), t('shortcuts'))),

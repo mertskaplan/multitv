@@ -20,6 +20,7 @@
   "recorded": "Video's markeren die niet live zijn",
   "hideRecorded": "Video's verbergen die niet live zijn",
   "multiSound": "Geluid van meerdere zenders tegelijk toestaan",
+  "channelVolumes": "Een eigen volume per zender toestaan",
   "about": "Over",
   "tab.layout": "Indeling",
   "tab.channels": "Zenders",

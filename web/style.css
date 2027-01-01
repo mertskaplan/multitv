@@ -48,6 +48,12 @@ img { object-fit: contain; }
 @container (max-width: 19rem) { .bar [data-k=speed] { display: none; } }
 @container (max-width: 22rem) { .bar [data-k=captions] { display: none; } }
 @container (max-width: 17rem) { .bar [data-k=quality] { display: none; } }
+/* The channel's own volume takes the room of three buttons. The smallest tiles have it only in full screen. */
+.bar .volume { flex: none; width: 4em; margin-inline: 4px 8px; }
+@container (max-width: 15rem) { .bar .volume { display: none; } }
+@container (max-width: 24rem) { .bar:has(.volume) [data-k=speed] { display: none; } }
+@container (max-width: 27rem) { .bar:has(.volume) [data-k=captions] { display: none; } }
+@container (max-width: 22rem) { .bar:has(.volume) [data-k=quality] { display: none; } }
 /* The width is kept free, so that nothing moves when the picture changes. */
 @container (min-width: 26rem) { .bar [data-k=quality]::after { content: attr(data-now); min-width: 5ch; font-size: .85em; text-align: start; white-space: nowrap; } }
 input[type=range] { accent-color: var(--accent); }
@@ -171,6 +177,8 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: .5em 1.2em; } dd { mar
 .toast button { color: var(--accent); flex: none; }
 
 @media (min-width: 601px) {
+  /* Room for the scrollbar in every tab and as much on the other side, so that nothing moves sideways between long and short ones. */
+  #panel .body { scrollbar-gutter: stable both-edges; }
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .side { position: sticky; top: 12px; align-self: start; }
   #panel .split > div > :is(h2, .heading):first-child { margin-top: 0; }

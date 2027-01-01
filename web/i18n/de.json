@@ -20,6 +20,7 @@
   "recorded": "Videos kennzeichnen, die nicht live sind",
   "hideRecorded": "Videos ausblenden, die nicht live sind",
   "multiSound": "Ton mehrerer Sender gleichzeitig erlauben",
+  "channelVolumes": "Eigene Lautstärke für jeden Sender erlauben",
   "about": "Über",
   "tab.layout": "Layout",
   "tab.channels": "Sender",

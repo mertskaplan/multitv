@@ -20,6 +20,7 @@
   "recorded": "Signaler les vidéos qui ne sont pas en direct",
   "hideRecorded": "Masquer les vidéos qui ne sont pas en direct",
   "multiSound": "Autoriser le son de plusieurs chaînes à la fois",
+  "channelVolumes": "Autoriser un volume distinct pour chaque chaîne",
   "about": "À propos",
   "tab.layout": "Disposition",
   "tab.channels": "Chaînes",

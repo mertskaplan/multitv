@@ -20,6 +20,7 @@
   "recorded": "Segnala i video non in diretta",
   "hideRecorded": "Nascondi i video non in diretta",
   "multiSound": "Consenti l'audio di più canali insieme",
+  "channelVolumes": "Consenti un volume separato per ogni canale",
   "about": "Informazioni",
   "tab.layout": "Disposizione",
   "tab.channels": "Canali",
